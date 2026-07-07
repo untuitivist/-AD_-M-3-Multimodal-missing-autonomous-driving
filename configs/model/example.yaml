@@ -1,0 +1,6 @@
+model:
+  name: baseline
+  encoder: null
+  fusion: null
+  decoder: null
+  losses: []

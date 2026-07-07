@@ -1,0 +1,10 @@
+experiment:
+  name: smoke_test
+  seed: 42
+  output_dir: experiments/smoke_test
+  data_config: configs/data/example.yaml
+  model_config: configs/model/example.yaml
+training:
+  epochs: 1
+  batch_size: 4
+  learning_rate: 0.001

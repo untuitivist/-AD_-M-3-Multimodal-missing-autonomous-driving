@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Environments
+.envs/*
+!.envs/README.md
+!.envs/*/
+!.envs/*/README.md
+/.venv/
+/venv/
+/env/
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Data and generated artifacts
+data/raw/**
+data/interim/**
+data/processed/**
+data/external/**
+experiments/**
+models/checkpoints/**
+models/pretrained/**
+results/*
+
+# Keep directory documentation tracked
+!data/**/README.md
+!experiments/README.md
+!models/**/README.md
+!results/README.md
+!results/figures/
+!results/tables/
+!results/reports/
+!results/baselines/
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+!results/reports/.gitkeep
+!results/baselines/README.md
+
+# Large binary research artifacts
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.pkl
+*.joblib
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Logs
+*.log
+logs/
+wandb/
+mlruns/

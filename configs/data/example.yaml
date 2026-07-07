@@ -1,0 +1,10 @@
+dataset:
+  name: example_dataset
+  root: data/raw/example_dataset
+  modalities:
+    observed: []
+    missing: []
+  split:
+    train: train
+    val: val
+    test: test
