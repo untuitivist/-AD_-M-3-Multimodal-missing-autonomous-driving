@@ -2,28 +2,12 @@ $ErrorActionPreference = "Stop"
 
 $ProjectRoot = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 $EnvDir = Join-Path $ProjectRoot ".envs\missing-modality-uv"
-$PythonExe = Join-Path $EnvDir "Scripts\python.exe"
 
 Set-Location $ProjectRoot
 
 function Get-UvCommand {
-    $uv = Get-Command uv -ErrorAction SilentlyContinue
-    if ($uv) {
-        return @($uv.Source)
-    }
-
-    $python = Get-Command python -ErrorAction SilentlyContinue
-    if (-not $python) {
-        throw "未找到 python，也未找到 uv。请先安装 Python 3.10+。"
-    }
-
-    try {
-        & $python.Source -m uv --version | Out-Null
-        return @($python.Source, "-m", "uv")
-    }
-    catch {
-        throw "未找到 uv。请先安装 uv，例如：python -m pip install uv"
-    }
+    # 强制使用本机Python3.10执行uv，规避系统默认3.11干扰
+    return @("py", "-3.10", "-m", "uv")
 }
 
 $UvCommand = Get-UvCommand
@@ -42,12 +26,16 @@ function Invoke-Uv {
     }
 }
 
+# 第一步：先创建虚拟环境目录
 if (-not (Test-Path $EnvDir)) {
     Invoke-Uv venv $EnvDir --python 3.10
 }
+# 第二步：环境创建完成后，再赋值Python路径（修复时序BUG）
+$PythonExe = Join-Path $EnvDir "Scripts\python.exe"
 
-Invoke-Uv pip install --python $PythonExe -e ".[dev]"
+# 使用 --editable 长参数替代 -e，消除PowerShell参数歧义
+Invoke-Uv pip install --python $PythonExe --editable ".[dev]"
 
 & $PythonExe -c "import missing_modality; print('missing_modality', missing_modality.__version__)"
 
-Write-Host "环境已就绪: $EnvDir"
+Write-Host "环境创建完成，路径：$EnvDir"
