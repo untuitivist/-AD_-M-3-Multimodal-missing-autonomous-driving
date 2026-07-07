@@ -11,3 +11,10 @@
 - 在本文复现实验中的具体作用。
 
 不要把大型数据集、检查点或生成的实验输出混入本目录。
+
+## 已接入仓库
+
+| 目录 | 上游仓库 | 接入方式 | 备注 |
+| --- | --- | --- | --- |
+| `Cross-Modal-Proxy-Tokens/` | `git@github.com:CSIPlab/Cross-Modal-Proxy-Tokens.git` | Git submodule | Cross-Modal Proxy Tokens 相关参考实现。 |
+| `BML_TPAMI2024/` | `git@github.com:GeWu-Lab/BML_TPAMI2024.git` | Git submodule | BML TPAMI 2024 相关参考实现。 |

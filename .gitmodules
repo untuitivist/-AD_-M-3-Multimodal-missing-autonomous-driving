@@ -1,0 +1,6 @@
+[submodule "third-parties/Cross-Modal-Proxy-Tokens"]
+	path = third-parties/Cross-Modal-Proxy-Tokens
+	url = git@github.com:CSIPlab/Cross-Modal-Proxy-Tokens.git
+[submodule "third-parties/BML_TPAMI2024"]
+	path = third-parties/BML_TPAMI2024
+	url = git@github.com:GeWu-Lab/BML_TPAMI2024.git
