@@ -1,0 +1,25 @@
+model:
+  name: opm
+  method: opm
+  description: "On-the-fly Prediction Modulation"
+  encoder:
+    camera:
+      output_dim: 512
+    lidar:
+      output_dim: 512
+    radar:
+      output_dim: 512
+  fusion:
+    type: film
+    film_hidden_c: 256
+    num_classes: 74
+  modulation:
+    method: opm
+    p_exe: 0.7
+    q_base: 0.4
+  decoder:
+    input_dim: 512
+    output_dim: 74
+  losses:
+    - name: cross_entropy
+      weight: 1.0

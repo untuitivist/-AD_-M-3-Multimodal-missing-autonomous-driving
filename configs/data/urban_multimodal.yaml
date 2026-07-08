@@ -1,0 +1,11 @@
+dataset:
+  name: UrbanMultiSensor
+  root: data/raw/nuScenes
+  modalities:
+    - camera
+    - lidar
+    - radar
+  split:
+    train: 0.6
+    val: 0.1
+    test: 0.3

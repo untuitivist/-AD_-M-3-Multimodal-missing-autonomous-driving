@@ -1,0 +1,18 @@
+experiment:
+  name: exp5_add_layer
+  seed: 0
+  output_dir: experiments/exp5_add_layer
+  data_config: configs/data/urban_multimodal.yaml
+  model_config: configs/model/exp5_add_layer.yaml
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 5e-5
+  optimizer: AdamW
+  use_cosine: true
+  T_max: 100
+  use_amp: true
+  early_stop_patience: 15
+  random_seed: 0
+  alpha: 1.0
+  num_classes: 74

@@ -1,0 +1,24 @@
+model:
+  name: add_matrix
+  method: add_matrix
+  description: "Low-rank matrix modulation (LoRA-style)"
+  encoder:
+    camera:
+      output_dim: 512
+    lidar:
+      output_dim: 512
+    radar:
+      output_dim: 512
+  fusion:
+    type: film
+    film_hidden_c: 256
+    num_classes: 74
+  modulation:
+    method: add_matrix
+    r: 32
+  decoder:
+    input_dim: 512
+    output_dim: 74
+  losses:
+    - name: cross_entropy
+      weight: 1.0
