@@ -7,7 +7,7 @@ experiment:
 training:
   epochs: 100
   batch_size: 32
-  learning_rate: 5e-5
+  learning_rate: 5.0e-5
   optimizer: AdamW
   use_cosine: true
   T_max: 100

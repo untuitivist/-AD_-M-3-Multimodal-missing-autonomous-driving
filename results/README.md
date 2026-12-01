@@ -1,8 +1,5 @@
-# 结果目录
+# 实验结果
 
-这里存放经过整理、可用于论文、报告和展示的结果。
+[阶段一实验汇总](reports/stage1_summary.md)记录分类任务的九组超参数取值及缺失模态结果，来自此前的实验记录。
 
-- `figures/`：最终图像和可视化结果。
-- `tables/`：最终 CSV、Markdown 或 LaTeX 表格。
-- `reports/`：实验摘要和分析报告。
-- `baselines/`：对比实验结果汇总。
+脚本生成的网格搜索明细保存在 `results/grid/`。汇总入口为 `python scripts/train/grid_search.py --mode summary`，由当前环境中的 Python 运行。

@@ -1,10 +1,20 @@
+"""实验日志记录器：TensorBoard 日志、训练曲线绘制、结果保存。"""
 import json
 import os
 from datetime import datetime
 
+from torch.utils.tensorboard import SummaryWriter
+
 
 class ExperimentLogger:
-    """实验日志记录器。"""
+    """实验日志记录器。
+
+    支持：
+    - 文本日志 (txt)
+    - JSON结果保存
+    - TensorBoard可视化
+    - matplotlib训练曲线图
+    """
 
     def __init__(self, output_dir, experiment_name):
         self.output_dir = output_dir
@@ -13,6 +23,11 @@ class ExperimentLogger:
 
         self.log_path = os.path.join(output_dir, f"{experiment_name}_log.txt")
         self.results_path = os.path.join(output_dir, f"{experiment_name}_results.json")
+
+        # TensorBoard
+        tb_dir = os.path.join(output_dir, "tensorboard")
+        self.tb_writer = SummaryWriter(log_dir=tb_dir)
+        self._tb_step = 0
 
     def log(self, message):
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -31,7 +46,7 @@ class ExperimentLogger:
             json.dump(results, f, indent=2)
         self.log(f"结果已保存至 {self.results_path}")
 
-    def save_history_plot(self, history):
+    def save_history_plot(self, history, task_type="classification"):
         """保存训练曲线图。需要matplotlib。"""
         try:
             import matplotlib.pyplot as plt
@@ -47,12 +62,18 @@ class ExperimentLogger:
             axes[0].legend()
             axes[0].set_title(f"{self.experiment_name} - Loss")
 
-            # 准确率曲线
-            axes[1].plot(epochs, history["val_metric"], label="Val Metric", color="green")
+            # 指标曲线（根据任务类型动态设置标签）
+            metric_label = {
+                "classification": "Accuracy",
+                "detection": "Accuracy",
+                "depth": "MAE/RMSE",
+                "prediction": "ADE/FDE",
+            }.get(task_type, "Metric")
+            axes[1].plot(epochs, history["val_metric"], label=f"Val {metric_label}", color="green")
             axes[1].set_xlabel("Epoch")
-            axes[1].set_ylabel("Accuracy")
+            axes[1].set_ylabel(metric_label)
             axes[1].legend()
-            axes[1].set_title(f"{self.experiment_name} - Accuracy")
+            axes[1].set_title(f"{self.experiment_name} - {metric_label}")
 
             save_path = os.path.join(self.output_dir, "training_curves.png")
             plt.savefig(save_path, dpi=150, bbox_inches="tight")
@@ -60,3 +81,22 @@ class ExperimentLogger:
             self.log(f"训练曲线已保存至 {save_path}")
         except ImportError:
             self.log("matplotlib未安装，跳过绘图。")
+
+    def log_epoch(self, epoch, train_loss, val_loss, val_metric, lr):
+        """记录每个epoch的指标到TensorBoard和文本日志。"""
+        self.tb_writer.add_scalar("Loss/Train", train_loss, epoch)
+        self.tb_writer.add_scalar("Loss/Val", val_loss, epoch)
+        self.tb_writer.add_scalar("Metric/Val", val_metric, epoch)
+        self.tb_writer.add_scalar("LR", lr, epoch)
+        self.tb_writer.flush()
+
+    def log_test_result(self, scenario, metrics):
+        """记录测试结果到TensorBoard。"""
+        for k, v in metrics.items():
+            if isinstance(v, (int, float)):
+                self.tb_writer.add_scalar(f"Test/{scenario}/{k}", v, 0)
+        self.tb_writer.flush()
+
+    def close(self):
+        """关闭TensorBoard writer。"""
+        self.tb_writer.close()

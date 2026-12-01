@@ -12,52 +12,40 @@ build/
 dist/
 *.egg-info/
 
-# Environments
-.envs/*
-!.envs/README.md
-!.envs/*/
-!.envs/*/README.md
+# Local environments
+/.envs/
 /.venv/
 /venv/
 /env/
+/.uv_cache/
 .env
 .env.*
 !.env.example
 
-# Jupyter
+# Editors and OS
 .ipynb_checkpoints/
-
-# IDE and OS
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
 
-# Data and generated artifacts
-data/raw/**
-data/interim/**
-data/processed/**
-data/external/**
-experiments/**
-models/checkpoints/**
-models/pretrained/**
-results/*
+# Data, checkpoints and generated results
+/data/raw/
+/data/interim/
+/data/processed/
+/data/external/
+/experiments/
+/checkpoints/
+/models/checkpoints/
+/models/pretrained/
+/outputs/
+/results/*
+!/results/README.md
+!/results/reports/
+/results/reports/*
+!/results/reports/stage1_summary.md
 
-# Keep directory documentation tracked
-!data/**/README.md
-!experiments/README.md
-!models/**/README.md
-!results/README.md
-!results/figures/
-!results/tables/
-!results/reports/
-!results/baselines/
-!results/figures/.gitkeep
-!results/tables/.gitkeep
-!results/reports/.gitkeep
-!results/baselines/README.md
-
-# Large binary research artifacts
+# Large artifacts
 *.ckpt
 *.pth
 *.pt
@@ -73,6 +61,7 @@ results/*
 *.tar.gz
 *.rar
 *.7z
+/references/**/*.pdf
 
 # Logs
 *.log

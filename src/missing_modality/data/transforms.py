@@ -89,33 +89,47 @@ class UrbanMultiSensorTransform:
     def _transform_lidar(self, tensor):
         """对 lidar 点云进行预处理。
 
-        对点云进行随机降采样至 lidar_max_points 以内。
+        对点云进行随机降采样至 lidar_max_points 以内，
+        点数不足时进行 zero padding 到固定长度。
 
         Args:
             tensor: Tensor(N, 4)，N 为点数
 
         Returns:
-            Tensor(M, 4)，M = min(N, lidar_max_points)
+            Tensor(lidar_max_points, 4)，固定长度
         """
         n_points = tensor.size(0)
         if n_points > self.lidar_max_points:
             indices = torch.randperm(n_points)[:self.lidar_max_points]
             tensor = tensor[indices]
+        elif n_points < self.lidar_max_points:
+            # zero padding 到固定长度
+            padding = tensor.new_zeros(
+                self.lidar_max_points - n_points, tensor.size(1)
+            )
+            tensor = torch.cat([tensor, padding], dim=0)
         return tensor
 
     def _transform_radar(self, tensor):
         """对 radar 点云进行预处理。
 
-        对点云进行随机降采样至 radar_max_points 以内。
+        对点云进行随机降采样至 radar_max_points 以内，
+        点数不足时进行 zero padding 到固定长度。
 
         Args:
             tensor: Tensor(N, 4)，N 为点数
 
         Returns:
-            Tensor(M, 4)，M = min(N, radar_max_points)
+            Tensor(radar_max_points, 4)，固定长度
         """
         n_points = tensor.size(0)
         if n_points > self.radar_max_points:
             indices = torch.randperm(n_points)[:self.radar_max_points]
             tensor = tensor[indices]
+        elif n_points < self.radar_max_points:
+            # zero padding 到固定长度
+            padding = tensor.new_zeros(
+                self.radar_max_points - n_points, tensor.size(1)
+            )
+            tensor = torch.cat([tensor, padding], dim=0)
         return tensor

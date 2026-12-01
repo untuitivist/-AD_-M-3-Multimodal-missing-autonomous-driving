@@ -4,6 +4,7 @@
 以及各任务特定的数据集类。
 """
 
+import torch
 from torch.utils.data import DataLoader
 
 from .dataset import UrbanMultiSensorDataset, create_modality_mask
@@ -40,7 +41,7 @@ def get_data_loaders(root_dir, batch_size=32, num_workers=0,
     Args:
         root_dir: nuScenes 数据根目录
         batch_size: 批大小
-        num_workers: DataLoader 工作进程数
+        num_workers: DataLoader 工作进程数（默认为0，单进程加载；沙箱环境不支持>0）
         missing_modality: 缺失的模态名称，None 表示全模态
         train_ratio: 训练集比例
         val_ratio: 验证集比例
@@ -55,6 +56,10 @@ def get_data_loaders(root_dir, batch_size=32, num_workers=0,
     dataset_cls = TASK_DATASET_MAP.get(task_type, UrbanMultiSensorDataset)
     datasets = {}
     loaders = {}
+
+    # 为 DataLoader 创建独立的 Generator，确保 shuffle 顺序完全可重复
+    dataloader_generator = torch.Generator()
+    dataloader_generator.manual_seed(seed)
 
     for split_name in ("train", "val", "test"):
         transform = UrbanMultiSensorTransform(
@@ -78,6 +83,7 @@ def get_data_loaders(root_dir, batch_size=32, num_workers=0,
             dataset=dataset,
             batch_size=batch_size,
             shuffle=shuffle,
+            generator=dataloader_generator,
             num_workers=num_workers,
             drop_last=(split_name == "train"),
         )
